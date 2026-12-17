@@ -387,3 +387,31 @@ table.data td select { min-width: 140px; }
   .split-list { columns: 1; }
   .segmented { width: 100%; }
 }
+
+/* ---------- sign in ---------- */
+.btn-sm { min-height: 32px; padding: 4px 12px; font-size: 0.88rem; }
+.btn-block { width: 100%; margin-top: 6px; }
+.topnav { display: flex; align-items: center; gap: 18px; }
+.account { display: inline-flex; align-items: center; gap: 10px; }
+.account-email { color: #c9cdee; font-size: 0.9rem; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.signin-section { display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: center; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 18px; padding: 32px; }
+.signin-copy h2 { font-family: var(--display); font-weight: 400; font-size: 1.9rem; }
+.signin-copy p { color: var(--muted); }
+.pending-note { color: var(--night-3) !important; font-weight: 600; }
+.auth-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px; box-shadow: 0 14px 40px rgba(28, 33, 80, 0.08); }
+.page.narrow { max-width: 480px; }
+.auth-card h2 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
+.auth-card .field input { width: 100%; }
+.pw { display: flex; position: relative; }
+.pw input { padding-right: 64px; }
+.pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--night-3); font: 500 0.85rem var(--text); cursor: pointer; padding: 6px 8px; border-radius: 6px; }
+.pw-toggle:hover { background: #eceef7; }
+.code-input { font-size: 1.4rem; letter-spacing: 0.4em; text-align: center; }
+.auth-note { background: #eef3fd; border-radius: 10px; padding: 10px 12px; color: #1f3e63; font-size: 0.92rem; }
+.auth-error { color: var(--bad); font-weight: 500; margin: 0 0 8px; }
+.auth-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 0.92rem; color: var(--muted); }
+.link { background: none; border: none; padding: 0; font: inherit; color: var(--rani); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.link:disabled { opacity: 0.5; }
+@media (max-width: 1000px) { .signin-section { grid-template-columns: 1fr; padding: 22px; } }
+@media (max-width: 560px) { .account-email { display: none; } }

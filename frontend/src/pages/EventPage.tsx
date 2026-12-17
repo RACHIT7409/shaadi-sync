@@ -3,6 +3,8 @@ import { api, ApiError, sleep } from "../api";
 import type { EventDetail, JobT, PlanT } from "../types";
 import { useToast } from "../components/Toasts";
 import { SolveOverlay } from "../components/SolveOverlay";
+import { AuthPanel } from "../components/AuthPanel";
+import { useAuth, useSignedIn } from "../components/AuthProvider";
 import PlanTab from "./PlanTab";
 import GuestsTab from "./GuestsTab";
 import TablesTab from "./TablesTab";
@@ -16,6 +18,20 @@ const TABS = [
 ];
 
 export default function EventPage({ eventId, tab }: { eventId: string; tab: string }) {
+  const { ready } = useAuth();
+  const signedIn = useSignedIn();
+  if (!ready) return <div className="page"><div className="skeleton-head" /><div className="skeleton-body" /></div>;
+  if (!signedIn) {
+    return (
+      <div className="page narrow">
+        <AuthPanel intro="Sign in to open this event. Only the organiser who created it can see it." />
+      </div>
+    );
+  }
+  return <EventView eventId={eventId} tab={tab} />;
+}
+
+function EventView({ eventId, tab }: { eventId: string; tab: string }) {
   const toast = useToast();
   const [event, setEvent] = useState<EventDetail | null>(null);
   const [plan, setPlan] = useState<PlanT | null>(null);

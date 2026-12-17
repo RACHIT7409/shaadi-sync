@@ -71,9 +71,62 @@ Resources:
             Status: Enabled
             ExpirationInDays: 1
 
+  # Organiser accounts: email + password, email verified with a 6-digit code
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: baithak-organisers
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: true
+          RequireSymbols: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Your Baithak code
+        EmailMessage: 'Your Baithak verification code is {####}. It expires in 24 hours.'
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: baithak-web
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits:
+        AccessToken: minutes
+        IdToken: minutes
+        RefreshToken: days
+
   BaithakHttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
+      Auth:
+        DefaultAuthorizer: CognitoAuth
+        Authorizers:
+          CognitoAuth:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+              audience:
+                - !Ref UserPoolClient
       DefaultRouteSettings:
         ThrottlingBurstLimit: 100
         ThrottlingRateLimit: 50
@@ -117,6 +170,7 @@ Resources:
         Variables:
           BUCKET_NAME: !Ref UploadsBucket
           SOLVER_FUNCTION_NAME: !Ref SolverFunction
+          COGNITO_CLIENT_ID: !Ref UserPoolClient
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref BaithakTable
@@ -125,12 +179,22 @@ Resources:
         - LambdaInvokePolicy:
             FunctionName: !Ref SolverFunction
       Events:
+        Config:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BaithakHttpApi
+            Path: /config
+            Method: GET
+            Auth:
+              Authorizer: NONE
         Health:
           Type: HttpApi
           Properties:
             ApiId: !Ref BaithakHttpApi
             Path: /health
             Method: GET
+            Auth:
+              Authorizer: NONE
         ListEvents:
           Type: HttpApi
           Properties:
@@ -215,6 +279,8 @@ Resources:
             ApiId: !Ref BaithakHttpApi
             Path: /find
             Method: GET
+            Auth:
+              Authorizer: NONE
 
 Outputs:
   ApiUrl:
@@ -223,6 +289,12 @@ Outputs:
   TableName:
     Description: DynamoDB table name
     Value: !Ref BaithakTable
+  UserPoolId:
+    Description: Cognito user pool for organisers
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: Cognito app client used by the web app
+    Value: !Ref UserPoolClient
   UploadsBucketName:
     Description: S3 bucket for guest-list uploads
     Value: !Ref UploadsBucket

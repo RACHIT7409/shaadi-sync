@@ -50,10 +50,20 @@ def respond(status: int, body: dict) -> dict:
 # ----------------------------------------------------------------- helpers
 
 def owner_of(request: dict) -> str:
-    """Cognito user id once login is on; 'public' until then."""
+    """The signed-in organiser's Cognito user id (the token's 'sub' claim).
+
+    API Gateway has already checked the token. When login is switched on
+    (COGNITO_CLIENT_ID is set) a request without a user is refused, so a
+    misconfigured route can never fall back to a shared owner.
+    """
     claims = (request.get("requestContext", {}).get("authorizer", {})
               .get("jwt", {}).get("claims", {}))
-    return claims.get("sub", "public")
+    sub = claims.get("sub")
+    if sub:
+        return sub
+    if os.environ.get("COGNITO_CLIENT_ID"):
+        raise HttpError(401, "Please sign in again.")
+    return "public"
 
 
 def body_of(request: dict) -> dict:
@@ -106,6 +116,14 @@ def table_view(t) -> dict:
 
 
 # ------------------------------------------------------------------ routes
+
+def config(request):
+    """Public settings the web app needs before anyone signs in."""
+    return respond(200, {
+        "region": os.environ.get("AWS_REGION", "ap-southeast-2"),
+        "user_pool_client_id": os.environ.get("COGNITO_CLIENT_ID", ""),
+    })
+
 
 def health(request):
     store().table.load()
@@ -346,6 +364,7 @@ def find_seat(request):
 
 
 ROUTES = {
+    "GET /config": config,
     "GET /health": health,
     "GET /events": list_events,
     "POST /events": create_event,

@@ -2,7 +2,10 @@ import type {
   EventDetail, EventSummary, GuestT, Issue, JobT, NewGuest, NewTable, PlanT, TableT,
 } from "./types";
 
-export const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ?? "";
+import { API_URL } from "./config";
+import { getAuthConfig, getIdToken, signOut } from "./auth";
+
+export { API_URL };
 
 export class ApiError extends Error {
   status: number;
@@ -14,15 +17,36 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown, open = false): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["content-type"] = "application/json";
+  let authOn = false;
+  if (!open) {
+    authOn = !!(await getAuthConfig().catch(() => ({ clientId: "" }))).clientId;
+    if (authOn) {
+      const token = await getIdToken();
+      if (!token) throw new ApiError(401, "Please sign in to continue.");
+      headers.authorization = `Bearer ${token}`;
+    }
+  }
+  const send = () => fetch(`${API_URL}${path}`, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
+  });
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, {
-      method,
-      headers: body === undefined ? undefined : { "content-type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-  } catch {
+    res = await send();
+    if (res.status === 401 && authOn) {
+      // The token may have expired in the meantime: refresh once and retry.
+      const fresh = await getIdToken(true);
+      if (!fresh) {
+        signOut();
+        throw new ApiError(401, "Your session ended. Please sign in again.");
+      }
+      headers.authorization = `Bearer ${fresh}`;
+      res = await send();
+    }
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
     throw new ApiError(0, "Can't reach the server. Check your internet connection and try again.");
   }
   let data: any = null;
@@ -31,8 +55,12 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   } catch {
     /* empty or non-JSON body */
   }
+  if (res.status === 401 && authOn) {
+    signOut();
+    throw new ApiError(401, "Your session ended. Please sign in again.");
+  }
   if (!res.ok) {
-    throw new ApiError(res.status, data?.error ?? `Request failed (${res.status}).`, data?.errors ?? []);
+    throw new ApiError(res.status, data?.error ?? data?.message ?? `Request failed (${res.status}).`, data?.errors ?? []);
   }
   return data as T;
 }
@@ -65,7 +93,7 @@ export const api = {
   plan: (id: string) => request<PlanT>("GET", `/events/${id}/plan`),
   find: (id: string, q: string) =>
     request<{ event: string; matches: { name: string; table: string }[]; more: boolean }>(
-      "GET", `/find?event_id=${encodeURIComponent(id)}&q=${encodeURIComponent(q)}`),
+      "GET", `/find?event_id=${encodeURIComponent(id)}&q=${encodeURIComponent(q)}`, undefined, true),
 };
 
 /** Upload a CSV: straight to S3 with a presigned URL, falling back to sending the text. */

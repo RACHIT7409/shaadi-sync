@@ -1,22 +1,46 @@
 # Baithak smoke test: runs the whole flow against your deployed API.
-# Usage (from the backend folder):
-#   powershell -ExecutionPolicy Bypass -File scripts\smoke_test.ps1 -ApiUrl https://xxxx.execute-api.ap-southeast-2.amazonaws.com
+# Usage (from the backend folder), with an organiser account you created in the web app:
+#   powershell -ExecutionPolicy Bypass -File scripts\smoke_test.ps1 -ApiUrl https://xxxx.execute-api.ap-southeast-2.amazonaws.com -Email you@example.com
+# It asks for the password (nothing is stored).
 param(
     [Parameter(Mandatory = $true)][string]$ApiUrl,
+    [string]$Email = "",
     [ValidateSet(30, 120, 400)][int]$Size = 120
 )
 $ErrorActionPreference = "Stop"
 $ApiUrl = $ApiUrl.TrimEnd("/")
 $repo = Resolve-Path (Join-Path $PSScriptRoot "..\..")
 
+$headers = @{}
+
 function Send-Json($Method, $Uri, $Data) {
     $json = $Data | ConvertTo-Json -Depth 8
     $bytes = [System.Text.Encoding]::UTF8.GetBytes($json)   # keeps Hindi names intact
-    Invoke-RestMethod -Method $Method -Uri $Uri -Body $bytes -ContentType "application/json; charset=utf-8"
+    Invoke-RestMethod -Method $Method -Uri $Uri -Body $bytes -Headers $headers -ContentType "application/json; charset=utf-8"
 }
+
+function Get-Json($Uri) { Invoke-RestMethod -Uri $Uri -Headers $headers }
 
 Write-Host "1. Health check" -ForegroundColor Cyan
 Invoke-RestMethod "$ApiUrl/health" | Format-Table
+
+$config = Invoke-RestMethod "$ApiUrl/config"
+if ($config.user_pool_client_id) {
+    Write-Host "   Login is on. Signing in..." -ForegroundColor Cyan
+    if (-not $Email) { $Email = Read-Host "Organiser email" }
+    $secure = Read-Host "Password for $Email" -AsSecureString
+    $password = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+    $authBody = @{ AuthFlow = "USER_PASSWORD_AUTH"; ClientId = $config.user_pool_client_id
+                   AuthParameters = @{ USERNAME = $Email; PASSWORD = $password } } | ConvertTo-Json -Depth 4
+    $auth = Invoke-RestMethod -Method Post -Uri "https://cognito-idp.$($config.region).amazonaws.com/" `
+        -Headers @{ "X-Amz-Target" = "AWSCognitoIdentityProviderService.InitiateAuth" } `
+        -ContentType "application/x-amz-json-1.1" -Body $authBody
+    $headers = @{ Authorization = "Bearer $($auth.AuthenticationResult.IdToken)" }
+    Write-Host "   Signed in."
+    Write-Host "   Check: the API refuses requests without login..." -NoNewline
+    try { Invoke-RestMethod "$ApiUrl/events" | Out-Null; throw "API answered without login!" }
+    catch { if ($_.Exception.Response.StatusCode.value__ -eq 401) { Write-Host " yes (401)" } else { throw } }
+}
 
 Write-Host "2. Create event with $Size-guest table layout" -ForegroundColor Cyan
 $tables = Get-Content (Join-Path $repo "samples\tables_$Size.json") -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -47,7 +71,7 @@ Write-Host "   guests = $($imported.guests)"
 function Wait-SolveJob($JobId) {
     for ($i = 0; $i -lt 45; $i++) {
         Start-Sleep -Seconds 2
-        $job = Invoke-RestMethod "$ApiUrl/events/$eid/jobs/$JobId"
+        $job = Get-Json "$ApiUrl/events/$eid/jobs/$JobId"
         if ($job.status -ne "running") { return $job }
     }
     throw "Job $JobId still running after 90 seconds"
@@ -73,7 +97,7 @@ $job = Wait-SolveJob $start.job_id
 Write-Host "   status = $($job.status), guests moved = $($job.result.moved), plan version = $($job.result.plan_version)"
 
 Write-Host "7. Plan" -ForegroundColor Cyan
-$plan = Invoke-RestMethod "$ApiUrl/events/$eid/plan"
+$plan = Get-Json "$ApiUrl/events/$eid/plan"
 $seated = ($plan.tables | ForEach-Object { $_.guests.Count } | Measure-Object -Sum).Sum
 Write-Host "   version = $($plan.version), seated = $seated, unseated = $($plan.unseated.Count), out of date = $($plan.out_of_date)"
 

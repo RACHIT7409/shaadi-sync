@@ -290,3 +290,23 @@ def test_late_rsvp_errors_point_at_the_new_guest(api):
     assert status == 400
     rows = {(e["row"], e["code"]) for e in body["errors"]}
     assert rows == {(2, "duplicate_name"), (3, "unknown_guest")}
+
+
+def test_config_is_public(api, monkeypatch):
+    monkeypatch.setenv("COGNITO_CLIENT_ID", "abc123")
+    status, body = api("GET /config")
+    assert status == 200 and body["user_pool_client_id"] == "abc123"
+
+
+def test_login_required_when_cognito_is_on(api, monkeypatch):
+    monkeypatch.setenv("COGNITO_CLIENT_ID", "abc123")
+    assert api("GET /events")[0] == 401
+    status, body = api("POST /events", {"name": "Mine", "tables": [{"name": "T1", "capacity": 8, "warm": True, "accessible": False}]},
+                       sub="user-a")
+    assert status == 201
+    eid = body["event_id"]
+    assert api("GET /events/{event_id}", path={"event_id": eid}, sub="user-a")[0] == 200
+    assert api("GET /events/{event_id}", path={"event_id": eid}, sub="user-b")[0] == 404
+    _, mine = api("GET /events", sub="user-a")
+    _, theirs = api("GET /events", sub="user-b")
+    assert len(mine["events"]) == 1 and theirs["events"] == []

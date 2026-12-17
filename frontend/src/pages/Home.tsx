@@ -1,13 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, ApiError } from "../api";
 import { go } from "../router";
 import { ErrorBox } from "../components/Issues";
+import { AuthPanel } from "../components/AuthPanel";
+import { useAuth, useSignedIn } from "../components/AuthProvider";
+import { useToast } from "../components/Toasts";
 import { HeroHall } from "../components/HeroHall";
 import { MiniHall } from "../components/MiniHall";
 import { generateTables, TableEditor } from "../components/TableEditor";
 import type { EventSummary, Issue, NewTable } from "../types";
 
 export default function Home() {
+  const { ready, enabled, user } = useAuth();
+  const signedIn = useSignedIn();
+  const toast = useToast();
+  const authRef = useRef<HTMLDivElement>(null);
+  const [pendingSample, setPendingSample] = useState<30 | 120 | 400 | null>(null);
   const [events, setEvents] = useState<EventSummary[] | null>(null);
   const [listError, setListError] = useState("");
   const [name, setName] = useState("");
@@ -20,8 +28,21 @@ export default function Home() {
   const [error, setError] = useState<{ message: string; issues: Issue[] } | null>(null);
 
   useEffect(() => {
+    if (!signedIn) return;
+    setEvents(null);
+    setListError("");
     api.listEvents().then((r) => setEvents(r.events)).catch((e) => setListError(e.message));
-  }, []);
+  }, [signedIn, user?.email]);
+
+  // A sample asked for before signing in runs as soon as the visitor is signed in.
+  useEffect(() => {
+    if (signedIn && pendingSample) {
+      const size = pendingSample;
+      setPendingSample(null);
+      trySample(size);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signedIn, pendingSample]);
 
   // Rebuild the layout whenever the quick-setup numbers change.
   useEffect(() => {
@@ -47,6 +68,12 @@ export default function Home() {
   }
 
   async function trySample(size: 30 | 120 | 400) {
+    if (!signedIn) {
+      setPendingSample(size);
+      authRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("Sign in or create a free account first. The sample opens right after.");
+      return;
+    }
     setError(null);
     setBusy(`sample${size}`);
     try {
@@ -93,7 +120,9 @@ export default function Home() {
                 {busy === "sample400" ? "Setting up…" : "Try 400 guests"}
               </button>
             </div>
-            <p className="hero-note">The sample guests are made up. Nothing to sign up for.</p>
+            <p className="hero-note">
+              {enabled && !user ? "The sample guests are made up. A free account keeps your events private." : "The sample guests are made up."}
+            </p>
           </div>
           <HeroHall />
         </div>
@@ -101,7 +130,18 @@ export default function Home() {
 
       <div className="page">
         {error && <ErrorBox message={error.message} issues={error.issues} />}
-        <div className="home-grid">
+        {ready && !signedIn && (
+          <div className="signin-section" ref={authRef}>
+            <div className="signin-copy">
+              <h2>Your seating plans stay private</h2>
+              <p>Sign in to create events. Only you can see your guest lists, families and keep-apart notes.</p>
+              <p>Guests never need an account. They scan the QR code at the venue and type their name.</p>
+              {pendingSample && <p className="pending-note">The {pendingSample}-guest sample opens as soon as you're signed in.</p>}
+            </div>
+            <AuthPanel />
+          </div>
+        )}
+        {signedIn && <div className="home-grid">
           <section className="panel">
             <h2>Plan your own event</h2>
             <label className="field">
@@ -148,7 +188,7 @@ export default function Home() {
               ))}
             </ul>
           </section>
-        </div>
+        </div>}
       </div>
     </>
   );
