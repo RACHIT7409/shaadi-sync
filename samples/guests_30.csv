@@ -1,0 +1,31 @@
+guest_id,name,group,elderly,wheelchair,keep_apart,preferred_location
+G0001,Asha Sharma,Family 01,yes,yes,Ravi Sharma,indoor
+G0002,Ravi Sharma,Family 01,no,no,,
+G0003,Meera Sharma,Family 01,no,no,,
+G0004,Arjun Sharma,Family 01,no,no,,
+G0005,Kavita Sharma,Family 01,no,no,,
+G0006,Amit Sharma,Family 02,no,no,,
+G0007,Nisha Sharma,Family 02,no,no,,
+G0008,Vikram Sharma,Family 02,yes,no,,indoor
+G0009,Suman Sharma,Family 02,no,no,,
+G0010,Neha Sharma,Family 02,no,no,,
+G0011,Rohit Sharma,Family 03,no,no,,
+G0012,Deepa Sharma,Family 03,no,no,,near_stage
+G0013,Anil Sharma,Family 03,no,no,,
+G0014,Priya Sharma,Family 03,no,no,Ritu Sharma,
+G0015,Ritu Sharma,Family 03,yes,no,,indoor
+G0016,Karan Sharma,Family 04,no,no,,
+G0017,Pooja Sharma,Family 04,no,no,,
+G0018,Sahil Sharma,Family 04,no,no,,
+G0019,आशा Sharma,Family 04,no,no,,
+G0020,रवि Sharma,Family 04,no,yes,,
+G0021,Asha Gupta,Family 05,no,no,,
+G0022,Ravi Gupta,Family 05,yes,no,,indoor
+G0023,Meera Gupta,Family 05,no,no,,near_stage
+G0024,Arjun Gupta,Family 05,no,no,,
+G0025,Kavita Gupta,Family 05,no,no,,
+G0026,Amit Gupta,Family 06,no,no,,
+G0027,Nisha Gupta,Family 06,no,no,Vikram Gupta,
+G0028,Vikram Gupta,Family 06,no,no,,
+G0029,Suman Gupta,Family 06,yes,no,,indoor
+G0030,Neha Gupta,Family 06,no,no,,
