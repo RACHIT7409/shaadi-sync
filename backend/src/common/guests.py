@@ -57,8 +57,19 @@ def merge_new_guests(existing: list[Guest], rows: list) -> tuple[list[Guest], li
     result: ValidationResult = validate_guest_csv(buf.getvalue())
     if not result.ok:
         offset = len(existing) + 1          # header line + existing rows
-        mapped = [ValidationIssue(e.row - offset if e.row and e.row > offset else e.row,
-                                  e.column, e.code, e.message) for e in result.errors]
+        mapped, seen = [], set()
+        for e in result.errors:
+            if not e.row or e.row <= offset:
+                continue                    # the same problem is reported on the new row
+            row = e.row - offset            # 1-based number of the new guest
+            message = e.message
+            if e.code == "duplicate_name":
+                message = "A guest with this name is already on the list. Add a surname or initial."
+            if (row, e.code, message) not in seen:
+                seen.add((row, e.code, message))
+                mapped.append(ValidationIssue(row, e.column, e.code, message))
+        if not mapped:                      # should not happen, but never hide an error
+            mapped = list(result.errors)
         return [], [], mapped
     new_set = set(new_ids)
     return result.data, [g for g in result.data if g.guest_id in new_set], []

@@ -1,0 +1,410 @@
+[
+  {
+    "table_id": "T001",
+    "name": "Table 1",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T002",
+    "name": "Table 2",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T003",
+    "name": "Table 3",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T004",
+    "name": "Table 4",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T005",
+    "name": "Table 5",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T006",
+    "name": "Table 6",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T007",
+    "name": "Table 7",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T008",
+    "name": "Table 8",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T009",
+    "name": "Table 9",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T010",
+    "name": "Table 10",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T011",
+    "name": "Table 11",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T012",
+    "name": "Table 12",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T013",
+    "name": "Table 13",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T014",
+    "name": "Table 14",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T015",
+    "name": "Table 15",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T016",
+    "name": "Table 16",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T017",
+    "name": "Table 17",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T018",
+    "name": "Table 18",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T019",
+    "name": "Table 19",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T020",
+    "name": "Table 20",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T021",
+    "name": "Table 21",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T022",
+    "name": "Table 22",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T023",
+    "name": "Table 23",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T024",
+    "name": "Table 24",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T025",
+    "name": "Table 25",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T026",
+    "name": "Table 26",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T027",
+    "name": "Table 27",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T028",
+    "name": "Table 28",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T029",
+    "name": "Table 29",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T030",
+    "name": "Table 30",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T031",
+    "name": "Table 31",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T032",
+    "name": "Table 32",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T033",
+    "name": "Table 33",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T034",
+    "name": "Table 34",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T035",
+    "name": "Table 35",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T036",
+    "name": "Table 36",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T037",
+    "name": "Table 37",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T038",
+    "name": "Table 38",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T039",
+    "name": "Table 39",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T040",
+    "name": "Table 40",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T041",
+    "name": "Table 41",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T042",
+    "name": "Table 42",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T043",
+    "name": "Table 43",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T044",
+    "name": "Table 44",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T045",
+    "name": "Table 45",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T046",
+    "name": "Table 46",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T047",
+    "name": "Table 47",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T048",
+    "name": "Table 48",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T049",
+    "name": "Table 49",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T050",
+    "name": "Table 50",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T051",
+    "name": "Table 51",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  }
+]

@@ -277,3 +277,16 @@ def test_upload_url_and_import_from_s3(api):
     status, body = api("POST /events/{event_id}/guests/import", {"key": "uploads/other/x.csv"},
                        path={"event_id": eid})
     assert status == 400
+
+
+def test_late_rsvp_errors_point_at_the_new_guest(api):
+    eid = new_event(api, 30)
+    _, ev = api("GET /events/{event_id}", path={"event_id": eid})
+    status, body = api("POST /events/{event_id}/guests", {"guests": [
+        {"name": "Fresh Guest"},
+        {"name": ev["guests"][0]["name"]},
+        {"name": "Third Guest", "keep_apart": ["Nobody Here"]},
+    ]}, path={"event_id": eid})
+    assert status == 400
+    rows = {(e["row"], e["code"]) for e in body["errors"]}
+    assert rows == {(2, "duplicate_name"), (3, "unknown_guest")}

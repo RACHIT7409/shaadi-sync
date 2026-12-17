@@ -1,0 +1,130 @@
+[
+  {
+    "table_id": "T001",
+    "name": "Table 1",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T002",
+    "name": "Table 2",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T003",
+    "name": "Table 3",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T004",
+    "name": "Table 4",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T005",
+    "name": "Table 5",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T006",
+    "name": "Table 6",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T007",
+    "name": "Table 7",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T008",
+    "name": "Table 8",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T009",
+    "name": "Table 9",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T010",
+    "name": "Table 10",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T011",
+    "name": "Table 11",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T012",
+    "name": "Table 12",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T013",
+    "name": "Table 13",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  },
+  {
+    "table_id": "T014",
+    "name": "Table 14",
+    "capacity": 8,
+    "warm": true,
+    "accessible": false,
+    "location": "near_stage"
+  },
+  {
+    "table_id": "T015",
+    "name": "Table 15",
+    "capacity": 8,
+    "warm": false,
+    "accessible": false,
+    "location": "outdoor"
+  },
+  {
+    "table_id": "T016",
+    "name": "Table 16",
+    "capacity": 8,
+    "warm": true,
+    "accessible": true,
+    "location": "indoor"
+  }
+]

@@ -1,0 +1,121 @@
+guest_id,name,group,elderly,wheelchair,keep_apart,preferred_location
+G0001,Asha Sharma,Family 01,yes,yes,Ravi Sharma,indoor
+G0002,Ravi Sharma,Family 01,no,no,,
+G0003,Meera Sharma,Family 01,no,no,,
+G0004,Arjun Sharma,Family 01,no,no,,
+G0005,Kavita Sharma,Family 01,no,no,,
+G0006,Amit Sharma,Family 02,no,no,,
+G0007,Nisha Sharma,Family 02,no,no,,
+G0008,Vikram Sharma,Family 02,yes,no,,indoor
+G0009,Suman Sharma,Family 02,no,no,,
+G0010,Neha Sharma,Family 02,no,no,,
+G0011,Rohit Sharma,Family 03,no,no,,
+G0012,Deepa Sharma,Family 03,no,no,,near_stage
+G0013,Anil Sharma,Family 03,no,no,,
+G0014,Priya Sharma,Family 03,no,no,Ritu Sharma,
+G0015,Ritu Sharma,Family 03,yes,no,,indoor
+G0016,Karan Sharma,Family 04,no,no,,
+G0017,Pooja Sharma,Family 04,no,no,,
+G0018,Sahil Sharma,Family 04,no,no,,
+G0019,आशा Sharma,Family 04,no,no,,
+G0020,रवि Sharma,Family 04,no,yes,,
+G0021,Asha Gupta,Family 05,no,no,,
+G0022,Ravi Gupta,Family 05,yes,no,,indoor
+G0023,Meera Gupta,Family 05,no,no,,near_stage
+G0024,Arjun Gupta,Family 05,no,no,,
+G0025,Kavita Gupta,Family 05,no,no,,
+G0026,Amit Gupta,Family 06,no,no,,
+G0027,Nisha Gupta,Family 06,no,no,Vikram Gupta,
+G0028,Vikram Gupta,Family 06,no,no,,
+G0029,Suman Gupta,Family 06,yes,no,,indoor
+G0030,Neha Gupta,Family 06,no,no,,
+G0031,Rohit Gupta,Family 07,no,no,,
+G0032,Deepa Gupta,Family 07,no,no,,
+G0033,Anil Gupta,Family 07,no,no,,
+G0034,Priya Gupta,Family 07,no,no,,near_stage
+G0035,Ritu Gupta,Family 07,no,no,,
+G0036,Karan Gupta,Family 08,yes,no,,indoor
+G0037,Pooja Gupta,Family 08,no,no,,
+G0038,Sahil Gupta,Family 08,no,no,,
+G0039,आशा Gupta,Family 08,no,yes,,
+G0040,रवि Gupta,Family 08,no,no,Asha Verma,
+G0041,Asha Verma,Family 09,no,no,,
+G0042,Ravi Verma,Family 09,no,no,,
+G0043,Meera Verma,Family 09,yes,no,,indoor
+G0044,Arjun Verma,Family 09,no,no,,
+G0045,Kavita Verma,Family 09,no,no,,near_stage
+G0046,Amit Verma,Family 10,no,no,,
+G0047,Nisha Verma,Family 10,no,no,,
+G0048,Vikram Verma,Family 10,no,no,,
+G0049,Suman Verma,Family 10,no,no,,
+G0050,Neha Verma,Family 10,yes,no,,indoor
+G0051,Rohit Verma,Family 11,no,no,,
+G0052,Deepa Verma,Family 11,no,no,,
+G0053,Anil Verma,Family 11,no,no,Priya Verma,
+G0054,Priya Verma,Family 11,no,no,,
+G0055,Ritu Verma,Family 11,no,no,,
+G0056,Karan Verma,Family 12,no,no,,near_stage
+G0057,Pooja Verma,Family 12,yes,no,,indoor
+G0058,Sahil Verma,Family 12,no,yes,,
+G0059,आशा Verma,Family 12,no,no,,
+G0060,रवि Verma,Family 12,no,no,,
+G0061,Asha Jain,Family 13,no,no,,
+G0062,Ravi Jain,Family 13,no,no,,
+G0063,Meera Jain,Family 13,no,no,,
+G0064,Arjun Jain,Family 13,yes,no,,indoor
+G0065,Kavita Jain,Family 13,no,no,,
+G0066,Amit Jain,Family 14,no,no,Nisha Jain,
+G0067,Nisha Jain,Family 14,no,no,,near_stage
+G0068,Vikram Jain,Family 14,no,no,,
+G0069,Suman Jain,Family 14,no,no,,
+G0070,Neha Jain,Family 14,no,no,,
+G0071,Rohit Jain,Family 15,yes,no,,indoor
+G0072,Deepa Jain,Family 15,no,no,,
+G0073,Anil Jain,Family 15,no,no,,
+G0074,Priya Jain,Family 15,no,no,,
+G0075,Ritu Jain,Family 15,no,no,,
+G0076,Karan Jain,Family 16,no,no,,
+G0077,Pooja Jain,Family 16,no,yes,,
+G0078,Sahil Jain,Family 16,yes,no,,indoor
+G0079,आशा Jain,Family 16,no,no,रवि Jain,
+G0080,रवि Jain,Family 16,no,no,,
+G0081,Asha Singh,Family 17,no,no,,
+G0082,Ravi Singh,Family 17,no,no,,
+G0083,Meera Singh,Family 17,no,no,,
+G0084,Arjun Singh,Family 17,no,no,,
+G0085,Kavita Singh,Family 17,yes,no,,indoor
+G0086,Amit Singh,Family 18,no,no,,
+G0087,Nisha Singh,Family 18,no,no,,
+G0088,Vikram Singh,Family 18,no,no,,
+G0089,Suman Singh,Family 18,no,no,,near_stage
+G0090,Neha Singh,Family 18,no,no,,
+G0091,Rohit Singh,Family 19,no,no,,
+G0092,Deepa Singh,Family 19,yes,no,Anil Singh,indoor
+G0093,Anil Singh,Family 19,no,no,,
+G0094,Priya Singh,Family 19,no,no,,
+G0095,Ritu Singh,Family 19,no,no,,
+G0096,Karan Singh,Family 20,no,yes,,
+G0097,Pooja Singh,Family 20,no,no,,
+G0098,Sahil Singh,Family 20,no,no,,
+G0099,आशा Singh,Family 20,yes,no,,indoor
+G0100,रवि Singh,Family 20,no,no,,near_stage
+G0101,Asha Mehta,Family 21,no,no,,
+G0102,Ravi Mehta,Family 21,no,no,,
+G0103,Meera Mehta,Family 21,no,no,,
+G0104,Arjun Mehta,Family 21,no,no,,
+G0105,Kavita Mehta,Family 21,no,no,Amit Mehta,
+G0106,Amit Mehta,Family 22,yes,no,,indoor
+G0107,Nisha Mehta,Family 22,no,no,,
+G0108,Vikram Mehta,Family 22,no,no,,
+G0109,Suman Mehta,Family 22,no,no,,
+G0110,Neha Mehta,Family 22,no,no,,
+G0111,Rohit Mehta,Family 23,no,no,,near_stage
+G0112,Deepa Mehta,Family 23,no,no,,
+G0113,Anil Mehta,Family 23,yes,no,,indoor
+G0114,Priya Mehta,Family 23,no,no,,
+G0115,Ritu Mehta,Family 23,no,yes,,
+G0116,Karan Mehta,Family 24,no,no,,
+G0117,Pooja Mehta,Family 24,no,no,,
+G0118,Sahil Mehta,Family 24,no,no,आशा Mehta,
+G0119,आशा Mehta,Family 24,no,no,,
+G0120,रवि Mehta,Family 24,yes,no,,indoor
