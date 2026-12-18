@@ -415,3 +415,149 @@ table.data td select { min-width: 140px; }
 .link:disabled { opacity: 0.5; }
 @media (max-width: 1000px) { .signin-section { grid-template-columns: 1fr; padding: 22px; } }
 @media (max-width: 560px) { .account-email { display: none; } }
+
+/* ---------- photography ----------
+   Wedding photos are actual image elements, not short background strips.
+   No overlay or object-fit: cover: the original compositions remain visible. */
+.wedding-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; }
+.hero-photo {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(242, 165, 22, .45);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .07);
+  box-shadow: 0 18px 42px rgba(8, 10, 30, .3);
+}
+.hero-photo .wedding-photo { border-radius: 12px; }
+
+.event-band { background: var(--night); }
+
+/* Readable copy on a solid surface, with a complete venue photo above it. */
+.signin-section {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  padding: 14px;
+  gap: 28px;
+}
+.signin-photo {
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--night);
+}
+.signin-photo .wedding-photo { border-radius: 0; }
+.signin-photo-copy { padding: 24px 26px; }
+.signin-photo h2 { color: #fff; }
+.signin-photo p { color: #dde0f7 !important; }
+.signin-photo p:last-child { margin-bottom: 0; }
+.signin-photo .pending-note { color: var(--marigold) !important; }
+.signin-section .auth-card { align-self: center; margin-right: 14px; }
+
+/* Guest & table overviews: separate full photo, no tinted overlay. */
+.photo-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 24px;
+  align-items: center;
+  padding: 14px;
+  background: var(--night);
+  border: 1px solid #32386e;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.photo-banner-text { padding: 14px 18px; min-width: 0; }
+.photo-banner-text h2 { color: #fff; font-family: var(--display); font-weight: 400; font-size: 1.75rem; margin-bottom: 7px; }
+.photo-banner-text p { color: #d9dcf5; margin: 0; max-width: 56ch; }
+.photo-banner-image { justify-self: end; }
+
+/* The portrait photo shows the entire real hall, including all visible tables. */
+.empty-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px;
+  overflow: hidden;
+  text-align: left;
+  border-style: solid;
+  align-items: center;
+}
+.empty-photo-img { min-width: 0; }
+.empty-photo-body { padding: 24px 28px; min-width: 0; }
+.empty-photo-body p { margin: 0 0 20px; }
+
+/* Keep the printable QR card solid and high contrast. Put the venue photo
+   beside the instructions, not underneath the scannable code. */
+.share-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 144px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+.share-welcome-photo { border-radius: 10px; }
+.qr-card { background: var(--night); }
+.qr-card img, .qr-blank {
+  max-width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+}
+.qr-blank { min-height: 200px; }
+
+/* Guest lookup is always readable; the entrance picture is a separate panel. */
+.find { background: radial-gradient(circle at 50% 25%, #3a3565, var(--night) 68%); }
+.find-layout {
+  width: min(100%, 790px);
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 440px);
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.find-welcome-photo {
+  border: 4px solid rgba(255, 255, 255, .16);
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, .2);
+}
+.find-card {
+  background: var(--night);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 20px;
+  padding: 28px 24px;
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+  .hero-photo { max-width: 640px; width: 100%; justify-self: center; }
+  .signin-section { grid-template-columns: 1fr; }
+  .signin-section .auth-card { margin: 0; }
+}
+@media (max-width: 720px) {
+  .photo-banner { grid-template-columns: 1fr; gap: 8px; }
+  .photo-banner-text { padding: 12px 8px; }
+  .photo-banner-image { max-width: 440px; justify-self: center; }
+  .empty-photo { grid-template-columns: 1fr; }
+  .empty-photo-img { width: min(100%, 220px); justify-self: center; }
+  .empty-photo-body { padding: 14px 10px; text-align: center; }
+  .share-intro { grid-template-columns: 1fr; gap: 14px; }
+  .share-welcome-photo { width: min(100%, 170px); justify-self: center; }
+  .find-layout { grid-template-columns: 1fr; gap: 20px; max-width: 440px; }
+  .find-welcome-photo { width: min(100%, 180px); justify-self: center; order: 2; }
+  .find-card { padding: 24px 18px; }
+}
+@media (max-width: 560px) {
+  .signin-photo-copy { padding: 20px 16px; }
+  .find { padding: 16px; }
+  .share-info .copy-row input { min-width: 0; width: 100%; }
+}
+@media print {
+  .photo-banner, .share-welcome-photo, .hero-photo, .signin-photo, .find-welcome-photo { display: none; }
+}

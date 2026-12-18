@@ -4,6 +4,7 @@ import { ErrorBox } from "../components/Issues";
 import { MiniHall } from "../components/MiniHall";
 import { TableEditor } from "../components/TableEditor";
 import { useToast } from "../components/Toasts";
+import { PhotoBanner } from "../components/PhotoBanner";
 import type { EventDetail, Issue, NewTable } from "../types";
 
 export default function TablesTab({ event, reload }: { event: EventDetail; reload: () => Promise<void> }) {
@@ -43,6 +44,10 @@ export default function TablesTab({ event, reload }: { event: EventDetail; reloa
   );
 
   return (
+    <div className="stack-lg">
+    <PhotoBanner image="table-setup.jpg" title="Set up the hall">
+      Mark the tables near the heaters and the ones with wheelchair access. The preview updates as you go.
+    </PhotoBanner>
     <div className="tables-layout">
       <section className="panel">
         <div className="row between">
@@ -62,6 +67,7 @@ export default function TablesTab({ event, reload }: { event: EventDetail; reloa
         {meter(accSeats, wheel, "Accessible seats for wheelchair users")}
         <p className="hint">Elders who don't fit at warm tables still get seats, just on the open side.</p>
       </aside>
+    </div>
     </div>
   );
 }

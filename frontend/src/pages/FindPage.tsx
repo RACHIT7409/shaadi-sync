@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api, ApiError } from "../api";
 import { Mark } from "../components/Mark";
+import { WeddingPhoto } from "../components/WeddingPhoto";
 
 export default function FindPage({ eventId }: { eventId: string }) {
   const [q, setQ] = useState("");
@@ -33,7 +34,9 @@ export default function FindPage({ eventId }: { eventId: string }) {
 
   return (
     <div className="find">
-      <div className="find-card">
+      <div className="find-layout">
+        <WeddingPhoto image="wedding-welcome.jpg" className="find-welcome-photo" priority />
+        <div className="find-card">
         <div className="find-brand"><Mark size={34} /> Baithak</div>
         <h1>Find your table</h1>
         {event && <p className="find-event">{event}</p>}
@@ -55,6 +58,7 @@ export default function FindPage({ eventId }: { eventId: string }) {
           </ul>
         )}
         {more && <p className="find-msg">More guests match. Type more of your name.</p>}
+        </div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { ErrorBox } from "../components/Issues";
 import { AuthPanel } from "../components/AuthPanel";
 import { useAuth, useSignedIn } from "../components/AuthProvider";
 import { useToast } from "../components/Toasts";
-import { HeroHall } from "../components/HeroHall";
+import { WeddingPhoto } from "../components/WeddingPhoto";
 import { MiniHall } from "../components/MiniHall";
 import { generateTables, TableEditor } from "../components/TableEditor";
 import type { EventSummary, Issue, NewTable } from "../types";
@@ -124,7 +124,9 @@ export default function Home() {
               {enabled && !user ? "The sample guests are made up. A free account keeps your events private." : "The sample guests are made up."}
             </p>
           </div>
-          <HeroHall />
+          <div className="hero-photo">
+            <WeddingPhoto image="wedding-hero.jpg" priority />
+          </div>
         </div>
       </section>
 
@@ -132,11 +134,14 @@ export default function Home() {
         {error && <ErrorBox message={error.message} issues={error.issues} />}
         {ready && !signedIn && (
           <div className="signin-section" ref={authRef}>
-            <div className="signin-copy">
+            <div className="signin-copy signin-photo">
+              <WeddingPhoto image="wedding-login.jpg" />
+              <div className="signin-photo-copy">
               <h2>Your seating plans stay private</h2>
               <p>Sign in to create events. Only you can see your guest lists, families and keep-apart notes.</p>
               <p>Guests never need an account. They scan the QR code at the venue and type their name.</p>
               {pendingSample && <p className="pending-note">The {pendingSample}-guest sample opens as soon as you're signed in.</p>}
+              </div>
             </div>
             <AuthPanel />
           </div>

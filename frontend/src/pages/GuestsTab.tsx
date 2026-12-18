@@ -3,6 +3,7 @@ import { api, ApiError, uploadGuestCsv } from "../api";
 import { ErrorBox } from "../components/Issues";
 import { GuestBadges } from "../components/Badges";
 import { useToast } from "../components/Toasts";
+import { PhotoBanner } from "../components/PhotoBanner";
 import type { EventDetail, Issue, NewGuest } from "../types";
 
 const TEMPLATE =
@@ -139,6 +140,9 @@ export default function GuestsTab({ event, reload }: {
 
   return (
     <div className="stack-lg">
+      <PhotoBanner image="wedding-guests.jpg" title={event.guests.length ? `${event.guests.length} guests on the list` : "Who's coming?"}>
+        Upload the list, add late RSVPs, and mark who must never share a table.
+      </PhotoBanner>
       <datalist id="guest-names">{event.guests.map((g) => <option key={g.guest_id} value={g.name} />)}</datalist>
       <datalist id="group-names">{groups.map((g) => <option key={g} value={g} />)}</datalist>
       <datalist id="locations">{locations.map((l) => <option key={l} value={l} />)}</datalist>

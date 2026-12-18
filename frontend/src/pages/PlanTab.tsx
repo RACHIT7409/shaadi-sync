@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { HallMap, type SeatFilter } from "../components/HallMap";
 import { GuestBadges } from "../components/Badges";
+import { WeddingPhoto } from "../components/WeddingPhoto";
 import type { EventDetail, PlanT } from "../types";
 
 function downloadCsv(plan: PlanT, eventName: string) {
@@ -57,7 +58,9 @@ export default function PlanTab({ event, plan, busy, onSolve }: {
   if (!plan) {
     const short = event.guests.length - event.seats;
     return (
-      <div className="empty-state">
+      <div className="empty-state empty-photo">
+        <div className="empty-photo-img"><WeddingPhoto image="wedding-seating.jpg" priority /></div>
+        <div className="empty-photo-body">
         <h2>{event.guests.length} guests, {event.tables.length} tables, {event.seats} seats</h2>
         {short > 0
           ? <p className="text-bad">You are {short} seats short. Add tables before solving.</p>
@@ -65,6 +68,7 @@ export default function PlanTab({ event, plan, busy, onSolve }: {
         <button className="btn btn-primary btn-lg" disabled={busy || short > 0} onClick={() => onSolve("solve")}>
           Build seating plan
         </button>
+        </div>
       </div>
     );
   }

@@ -34,7 +34,7 @@ function Shell() {
         {route.page === "event" ? <EventPage eventId={route.id} tab={route.tab} /> : <Home />}
       </main>
       <footer className="footer">
-        Baithak runs on AWS Lambda, API Gateway, DynamoDB, S3, Cognito and Amplify. Built for WeMakeDevs Winter Hacks 2026.
+        Baithak runs on AWS Lambda, API Gateway, DynamoDB, S3, Cognito and Amplify. Built for WeMakeDevs Winter Hacks 2026. Photography: Pexels.
       </footer>
     </div>
   );
