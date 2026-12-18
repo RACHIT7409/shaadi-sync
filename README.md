@@ -9,6 +9,25 @@
   <img src="https://img.shields.io/badge/Backend%20Tests-55%20Passed-228B22" alt="55 backend tests passed during development">
 </p>
 
+---
+
+# 🎯 Problem Statement
+
+Winter weddings in North India often take place in open-sided venues where temperature, accessibility and family preferences make manual seating allocation difficult.
+
+Consider Priya, organising her sister's January wedding in Lucknow:
+
+* **400 guests and 51 round tables** in an open-sided shamiana on a **6 °C night**.
+* Elderly relatives need warm seats near heaters.
+* Wheelchair users need accessible tables.
+* Guests with interpersonal conflicts must be seated apart.
+* Families prefer to sit together.
+* At 9 pm the night before the wedding, a family of six confirms its attendance.
+
+A single spreadsheet change can force the organiser to rethink many assignments. Baithak automates the seating process and provides a way to re-plan with minimal disruption.
+
+---
+
 <p align="center">
   A serverless wedding seating optimization platform that helps organisers build constraint-aware seating plans, keep families together, accommodate accessibility needs, and handle last-minute RSVPs.
 </p>
@@ -129,25 +148,6 @@ Share or print the event QR code so guests can find their assigned table without
 ---
 
 > All screenshots show the updated application using fictional sample events. Organiser email addresses have been hidden where visible.
-
----
-
-# 🎯 Problem Statement
-
-Winter weddings in North India often take place in open-sided venues where temperature, accessibility and family preferences make manual seating allocation difficult.
-
-Consider Priya, organising her sister's January wedding in Lucknow:
-
-* **400 guests and 51 round tables** in an open-sided shamiana on a **6 °C night**.
-* Elderly relatives need warm seats near heaters.
-* Wheelchair users need accessible tables.
-* Guests with interpersonal conflicts must be seated apart.
-* Families prefer to sit together.
-* At 9 pm the night before the wedding, a family of six confirms its attendance.
-
-A single spreadsheet change can force the organiser to rethink many assignments. Baithak automates the seating process and provides a way to re-plan with minimal disruption.
-
----
 
 # ✨ Features
 
